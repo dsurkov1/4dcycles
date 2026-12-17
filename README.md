@@ -1,4 +1,4 @@
-# 4DCycles — Cycles Render Engine for Cinema 4D
+# 4DCycles - Cycles Render Engine for Cinema 4D
 
 [English](#english) | [Русский](#русский)
 
@@ -62,7 +62,7 @@ You can drive any shader parameter from MoGraph, Vertex Maps, Cinema 4D User Dat
 ### How to Export Support Logs (Bug Reports)
 If you hit a crash, missing frame, or shader issue:
 1. In Cinema 4D, open the Command Manager (`Shift + C`) and search for **`Collect Cycles Support Logs`**.
-2. A diagnostic archive `Cycles-support-YYYYMMDD-HHMMSS-xxxxxxxx.zip` will be created on your **Desktop** (it collects logs, build info, and GPU telemetry — no `.c4d` scenes or textures are included).
+2. A diagnostic archive `Cycles-support-YYYYMMDD-HHMMSS-xxxxxxxx.zip` will be created on your **Desktop** (it collects logs, build info, and GPU telemetry - no `.c4d` scenes or textures are included).
 3. Send the `.zip` archive along with your Cinema 4D version, GPU model, and reproduction steps to **[feedback@4dcycles.pro](mailto:feedback@4dcycles.pro)** or attach it to a new **[GitHub Issue](https://github.com/dsurkov1/4dcycles/issues)**.
 
 ---
@@ -70,7 +70,7 @@ If you hit a crash, missing frame, or shader issue:
 <a name="русский"></a>
 ## Русский
 
-**4DCycles** — нативный рендер-движок **Cycles 5.3** для **Maxon Cinema 4D** (Windows x64 Open Beta) с аппаратным Live Viewer, полной поддержкой нодовых материалов Cinema 4D и встроенной конвертацией материалов из Redshift.
+**4DCycles** - нативный рендер-движок **Cycles 5.3** для **Maxon Cinema 4D** (Windows x64 Open Beta) с аппаратным Live Viewer, полной поддержкой нодовых материалов Cinema 4D и встроенной конвертацией материалов из Redshift.
 
 - **Получить ключ Open Beta:** [get.4dcycles.pro](https://get.4dcycles.pro)
 - **Обратная связь и баг-репорты:** [feedback@4dcycles.pro](mailto:feedback@4dcycles.pro) · [GitHub Issues](https://github.com/dsurkov1/4dcycles/issues)
@@ -125,5 +125,5 @@ If you hit a crash, missing frame, or shader issue:
 ### Как выгрузить логи для баг-репорта
 Если возник вылет, проблема с Live Viewer или шейдером:
 1. В Cinema 4D откройте поиск команд (`Shift + C`) и найдите **`Collect Cycles Support Logs`**.
-2. На **Рабочем столе** создастся архив `Cycles-support-YYYYMMDD-HHMMSS-xxxxxxxx.zip` (внутри только логи, версия сборки и телеметрия GPU — сцены `.c4d` и текстуры в архив не попадают).
+2. На **Рабочем столе** создастся архив `Cycles-support-YYYYMMDD-HHMMSS-xxxxxxxx.zip` (внутри только логи, версия сборки и телеметрия GPU - сцены `.c4d` и текстуры в архив не попадают).
 3. Пришлите этот `.zip` (вместе с версией Cinema 4D, моделью видеокарты и описанием шагов) на **[feedback@4dcycles.pro](mailto:feedback@4dcycles.pro)** или прикрепите к **[GitHub Issue](https://github.com/dsurkov1/4dcycles/issues)**.
