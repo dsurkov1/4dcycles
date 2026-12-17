@@ -39,17 +39,17 @@ You can drive any shader parameter from MoGraph, Vertex Maps, Cinema 4D User Dat
 
 1. **MoGraph Generators** *(Cloner, Matrix, Fracture, Voronoi Fracture, MoText, PolyFX, MoExtrude, Multi-Instance)*:
    - Add an **`Attribute`** node, set **Type** to `Object` (or `Instancer`), and pick a preset from the **MoGraph Preset** dropdown or type the exact name into **Name**:
-     - `MoGraph Color` → *Color* output (clone / effector color)
-     - `MoGraph Weight` → *Fac* (effector weight)
-     - `MoGraph Index` → *Fac* (integer clone index)
-     - `MoGraph Index Ratio` → *Fac* (`0..1` normalized index)
-     - `MoGraph Random` → *Fac* (per-clone random value)
-     - `MoGraph Falloff` → *Fac* (effector falloff)
-     - `MoGraph Time` → *Fac* (time offset)
-     - `MoGraph Clone` → *Fac*
-     - `MoGraph Alt Index` → *Fac*
-     - `MoGraph UVW` → *Vector*
-     - `MoGraph Size` → *Vector*
+     - `MoGraph Color`: *Color* output (clone / effector color)
+     - `MoGraph Weight`: *Fac* (effector weight)
+     - `MoGraph Index`: *Fac* (integer clone index)
+     - `MoGraph Index Ratio`: *Fac* (`0..1` normalized index)
+     - `MoGraph Random`: *Fac* (per-clone random value)
+     - `MoGraph Falloff`: *Fac* (effector falloff)
+     - `MoGraph Time`: *Fac* (time offset)
+     - `MoGraph Clone`: *Fac*
+     - `MoGraph Alt Index`: *Fac*
+     - `MoGraph UVW`: *Vector*
+     - `MoGraph Size`: *Vector*
 2. **MoGraph Selection & MoGraph Weightmap Tags:**
    - Set **Type** to `Object` and enter the **exact tag name** from the Object Manager into **Name**.
 3. **Vertex Maps & Vertex Color Tags:**
@@ -77,7 +77,7 @@ If you hit a crash, missing frame, or shader issue:
 
 ### Отличия и фичи по сравнению с оригинальным Cycles
 - **Быстрый Live Viewer:** Встраиваемое в интерфейс Cinema 4D окно интерактивного рендера с пипеткой фокуса и мгновенным откликом на правки камеры, света и материалов.
-- **Конвертер материалов Redshift → Cycles:** Встроенные команды для переноса материалов и шейдерных графов Redshift в ноды Cycles.
+- **Конвертер материалов Redshift to Cycles:** Встроенные команды для переноса материалов и шейдерных графов Redshift в ноды Cycles.
 - **Новые и нативные ноды Cinema 4D в Cycles:**
   - **Maxon Noise:** нативный генератор шумов Cinema 4D прямо в нодовом пространстве Cycles.
   - **Attribute и MoGraph Data:** чтение атрибутов MoGraph, Vertex Map, User Data и частиц напрямую в шейдерах.
@@ -102,17 +102,17 @@ If you hit a crash, missing frame, or shader issue:
 
 1. **MoGraph-генераторы** *(Cloner, Matrix, Fracture, Voronoi Fracture, MoText, PolyFX, MoExtrude, Multi-Instance)*:
    - Добавьте ноду **`Attribute`**, выберите **Type** = `Object` (или `Instancer`) и выберите готовый вариант в списке **MoGraph Preset** либо впишите имя вручную в поле **Name**:
-     - `MoGraph Color` → выход *Color* (цвет клона / эффектора)
-     - `MoGraph Weight` → выход *Fac* (вес эффектора)
-     - `MoGraph Index` → выход *Fac* (индекс клона)
-     - `MoGraph Index Ratio` → выход *Fac* (нормализованный индекс `0..1`)
-     - `MoGraph Random` → выход *Fac* (случайное значение на клон)
-     - `MoGraph Falloff` → выход *Fac* (спад эффектора)
-     - `MoGraph Time` → выход *Fac* (сдвиг по времени)
-     - `MoGraph Clone` → выход *Fac*
-     - `MoGraph Alt Index` → выход *Fac*
-     - `MoGraph UVW` → выход *Vector*
-     - `MoGraph Size` → выход *Vector*
+     - `MoGraph Color`: выход *Color* (цвет клона / эффектора)
+     - `MoGraph Weight`: выход *Fac* (вес эффектора)
+     - `MoGraph Index`: выход *Fac* (индекс клона)
+     - `MoGraph Index Ratio`: выход *Fac* (нормализованный индекс `0..1`)
+     - `MoGraph Random`: выход *Fac* (случайное значение на клон)
+     - `MoGraph Falloff`: выход *Fac* (спад эффектора)
+     - `MoGraph Time`: выход *Fac* (сдвиг по времени)
+     - `MoGraph Clone`: выход *Fac*
+     - `MoGraph Alt Index`: выход *Fac*
+     - `MoGraph UVW`: выход *Vector*
+     - `MoGraph Size`: выход *Vector*
 2. **Теги MoGraph Selection и MoGraph Weightmap:**
    - Поставьте **Type** = `Object` и впишите в **Name** **точное имя тега** из Object Manager.
 3. **Vertex Map и Vertex Color:**
