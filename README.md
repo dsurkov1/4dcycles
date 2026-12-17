@@ -17,7 +17,7 @@
 - **Redshift Material & Scene Conversion:** Built-in conversion tools to translate Redshift materials and shader graphs into native Cycles node graphs.
 - **Custom & C4D-Native Shader Nodes:**
   - **Maxon Noise:** Native Cinema 4D noise generator inside the Cycles node space with C4D-compatible parameters.
-  - **Attribute & MoGraph Data:** Read mesh/point/MoGraph attributes (color, UVs, MoGraph cloner/effector data) directly in shaders.
+  - **Attribute & MoGraph Data:** Read mesh/point/MoGraph attributes (color, UVs, MoGraph cloner/effector data, Vertex Maps, Cinema User Data, Particles) directly in shaders.
   - **Color Correction:** Dedicated artist-friendly node for fast saturation, contrast, gamma, gain/lift, and hue adjustments without chaining multiple math nodes.
   - **Bump Blender, TriPlanar, Shader Switch & Incandescent:** Multi-layer bump blending, seamless tri-planar projection without UVs, fast shader A/B switching, and incandescent shading.
   - **Latest Cycles 5.3 Nodes:** Ray Portal BSDF, Metallic BSDF, Principled Hair BSDF, Gabor Texture, Radial Tiling, Raycast, Scene Time, OSL Script.
@@ -31,8 +31,33 @@
   - *Textures & Utilities:* Maxon Noise, Color Correction, Attribute, User Data, MoGraph Data, TriPlanar, Bump Blender, Image Texture, Environment, Sky Texture, Noise, Voronoi, Wave, Brick, Checker, Magic, Gabor, White Noise, OSL Script, Ambient Occlusion, Bevel, Bump / Normal Map, Displacement & Vector Displacement, RGB/Float/Vector Curves, Ramp, Light Path, Object Info, Camera Info, AOV Output.
 - **Lights & Environment:** Area, Spot, Point, Infinite/Sun, Dome Light (HDRI + orientation), Sky Object, IES Profiles, Mesh Lights, Light Groups, and Light Linking (Include/Exclude).
 - **Cameras & Motion:** Native C4D Camera + Cycles Camera Tag (Depth of Field, Focus Picker, Motion Blur, custom projections), Transform & Deformation Motion Blur.
-- **Geometry, MoGraph & Volumes:** Polygon meshes, Subdivision, Cloner / Matrix instancing, Hair & Curves, Point Clouds, OpenVDB Volumes & Fog Object, Insydium Particles.
+- **Geometry, MoGraph & Volumes:** Polygon meshes, Subdivision, Cloner / Matrix / Fracture / Voronoi Fracture / MoText / PolyFX / MoExtrude / Multi-Instance, Hair & Curves, Point Clouds, OpenVDB Volumes & Fog Object, Insydium Particles.
 - **AOVs, Color & Denoising:** Multi-pass AOVs, Cryptomatte, OpenColorIO (OCIO), EXR output, Adaptive Sampling, OptiX Denoiser & OpenImageDenoise.
+
+### Reading MoGraph & Cinema 4D Attributes (`Attribute` Node)
+You can drive any shader parameter from MoGraph, Vertex Maps, Cinema 4D User Data, or Particles using the **`Attribute`** node (or the dedicated **`MoGraph Data`** / **`User Data`** nodes):
+
+1. **MoGraph Generators** *(Cloner, Matrix, Fracture, Voronoi Fracture, MoText, PolyFX, MoExtrude, Multi-Instance)*:
+   - Add an **`Attribute`** node, set **Type** to `Object` (or `Instancer`), and pick a preset from the **MoGraph Preset** dropdown or type the exact name into **Name**:
+     - `MoGraph Color` → *Color* output (clone / effector color)
+     - `MoGraph Weight` → *Fac* (effector weight)
+     - `MoGraph Index` → *Fac* (integer clone index)
+     - `MoGraph Index Ratio` → *Fac* (`0..1` normalized index)
+     - `MoGraph Random` → *Fac* (per-clone random value)
+     - `MoGraph Falloff` → *Fac* (effector falloff)
+     - `MoGraph Time` → *Fac* (time offset)
+     - `MoGraph Clone` → *Fac*
+     - `MoGraph Alt Index` → *Fac*
+     - `MoGraph UVW` → *Vector*
+     - `MoGraph Size` → *Vector*
+2. **MoGraph Selection & MoGraph Weightmap Tags:**
+   - Set **Type** to `Object` and enter the **exact tag name** from the Object Manager into **Name**.
+3. **Vertex Maps & Vertex Color Tags:**
+   - Set **Type** to `Geometry` and enter the **exact Vertex Map / Vertex Color tag name** into **Name**.
+4. **Cinema 4D User Data:**
+   - Set **Type** to `Object` and enter the **exact User Data field name** into **Name**.
+5. **Particles (Insydium / X-Particles & C4D Particles):**
+   - Set **Type** to `Geometry` and use: `XP Particle Color` (`color`, `Cd`), `XP Particle Age` (`age`), `XP Particle Age Ratio` (`age_ratio`), `XP Particle Velocity` (`velocity`), `XP Particle Radius` (`radius`), `XP Particle Spin` (`spin`).
 
 ### How to Export Support Logs (Bug Reports)
 If you hit a crash, missing frame, or shader issue:
@@ -55,7 +80,7 @@ If you hit a crash, missing frame, or shader issue:
 - **Конвертер материалов Redshift → Cycles:** Встроенные команды для переноса материалов и шейдерных графов Redshift в ноды Cycles.
 - **Новые и нативные ноды Cinema 4D в Cycles:**
   - **Maxon Noise:** нативный генератор шумов Cinema 4D прямо в нодовом пространстве Cycles.
-  - **Attribute и MoGraph Data:** чтение пользовательских атрибутов геометрии и данных MoGraph (клонеры, эффекторы, цвета) напрямую в шейдерах.
+  - **Attribute и MoGraph Data:** чтение атрибутов MoGraph, Vertex Map, User Data и частиц напрямую в шейдерах.
   - **Color Correction:** отдельная удобная нода цветокоррекции (насыщенность, контраст, гамма, оттенок и др.) без сборки цепочки из десятка математических нод.
   - **Bump Blender, TriPlanar, Shader Switch, Incandescent:** смешивание нескольких слоёв бампа, трипланарная проекция без UV, быстрое переключение шейдеров и нода накаливания.
   - **Актуальные ноды Cycles 5.3:** Ray Portal BSDF, Metallic BSDF, Principled Hair BSDF, Gabor Texture, Radial Tiling, Raycast, Scene Time, OSL Script.
@@ -69,8 +94,33 @@ If you hit a crash, missing frame, or shader issue:
   - *Текстуры и утилиты:* Maxon Noise, Color Correction, Attribute, User Data, MoGraph Data, TriPlanar, Bump Blender, Image Texture, Environment, Sky Texture, Noise, Voronoi, Wave, Brick, Checker, Magic, Gabor, White Noise, OSL Script, Ambient Occlusion, Bevel, Bump / Normal Map, Displacement & Vector Displacement, кривые (RGB/Float/Vector Curves), Ramp, Light Path, Object Info, Camera Info, AOV Output.
 - **Свет и окружение:** Area, Spot, Point, Infinite/Sun, Dome Light (HDRI и ориентация), Sky Object, IES-профили, Mesh-источники света, Light Groups и Light Linking (включение/исключение объектов).
 - **Камеры и Motion Blur:** Стандартная камера Cinema 4D + Cycles Camera Tag (глубина резкости, выбор фокуса, проекции), Transform и Deformation Motion Blur.
-- **Геометрия, MoGraph и объёмы:** Полигональные меши, Subdivision, инстансинг MoGraph Cloner / Matrix, Hair и кривые, облака точек, OpenVDB-объёмы и Fog Object, частицы Insydium.
+- **Геометрия, MoGraph и объёмы:** Полигональные меши, Subdivision, Cloner / Matrix / Fracture / Voronoi Fracture / MoText / PolyFX / MoExtrude / Multi-Instance, Hair и кривые, облака точек, OpenVDB-объёмы и Fog Object, частицы Insydium.
 - **Пассы, цвет и денойз:** Многоканальные AOV-пассы, Cryptomatte, OpenColorIO (OCIO), сохранение EXR, Adaptive Sampling, денойзеры OptiX и OpenImageDenoise.
+
+### Как получать атрибуты MoGraph и Cinema 4D через ноду `Attribute`
+Любой параметр шейдера можно привязать к данным MoGraph, Vertex Map, User Data или частиц через ноду **`Attribute`** (либо через отдельные ноды **`MoGraph Data`** и **`User Data`**):
+
+1. **MoGraph-генераторы** *(Cloner, Matrix, Fracture, Voronoi Fracture, MoText, PolyFX, MoExtrude, Multi-Instance)*:
+   - Добавьте ноду **`Attribute`**, выберите **Type** = `Object` (или `Instancer`) и выберите готовый вариант в списке **MoGraph Preset** либо впишите имя вручную в поле **Name**:
+     - `MoGraph Color` → выход *Color* (цвет клона / эффектора)
+     - `MoGraph Weight` → выход *Fac* (вес эффектора)
+     - `MoGraph Index` → выход *Fac* (индекс клона)
+     - `MoGraph Index Ratio` → выход *Fac* (нормализованный индекс `0..1`)
+     - `MoGraph Random` → выход *Fac* (случайное значение на клон)
+     - `MoGraph Falloff` → выход *Fac* (спад эффектора)
+     - `MoGraph Time` → выход *Fac* (сдвиг по времени)
+     - `MoGraph Clone` → выход *Fac*
+     - `MoGraph Alt Index` → выход *Fac*
+     - `MoGraph UVW` → выход *Vector*
+     - `MoGraph Size` → выход *Vector*
+2. **Теги MoGraph Selection и MoGraph Weightmap:**
+   - Поставьте **Type** = `Object` и впишите в **Name** **точное имя тега** из Object Manager.
+3. **Vertex Map и Vertex Color:**
+   - Поставьте **Type** = `Geometry` и впишите в **Name** **точное имя тега** Vertex Map / Vertex Color.
+4. **Cinema 4D User Data:**
+   - Поставьте **Type** = `Object` и впишите в **Name** **точное название поля User Data** на объекте.
+5. **Частицы (Insydium / X-Particles и C4D Particles):**
+   - Поставьте **Type** = `Geometry` и используйте имена: `XP Particle Color` (`color`, `Cd`), `XP Particle Age` (`age`), `XP Particle Age Ratio` (`age_ratio`), `XP Particle Velocity` (`velocity`), `XP Particle Radius` (`radius`), `XP Particle Spin` (`spin`).
 
 ### Как выгрузить логи для баг-репорта
 Если возник вылет, проблема с Live Viewer или шейдером:
